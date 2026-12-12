@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* InvoSight Futuristic 3D SaaS Palette */
+  --color-midnight-950: #0B1020;
+  --color-obsidian-900: #151B2D;
+  --color-graphite-800: #222A40;
+  --color-pearl-50: #F5F5F0;
+  --color-electric-teal: #00C6AE;
+  --color-deep-teal: #008A78;
+  --color-emerald-mint: #48E0B4;
+  --color-soft-violet: #9C8CF5;
+  --color-deep-violet: #6B58D6;
+  --color-warm-amber: #E9B568;
+  --color-coral-err: #EF7777;
+  --color-ink-primary: #0B1020;
+  --color-ink-secondary: #525B6E;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink-primary);
+    background-color: var(--color-pearl-50);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid #00C6AE;
+    outline-offset: 2px;
+  }
+}
+
+/* Lightweight GPU-Composited CSS 3D Depth Primitives */
+.scene-3d {
+  perspective: 1180px;
+}
+
+.stage-3d {
+  transform-style: preserve-3d;
+  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.layer-3d-back {
+  transform: translateZ(-38px) translateX(-20px) translateY(15px);
+}
+
+.layer-3d-mid {
+  transform: translateZ(-10px) translateX(-7px) translateY(6px);
+}
+
+.layer-3d-front {
+  transform: translateZ(32px);
+}
+
+.layer-3d-float {
+  transform: translateZ(58px);
+}
+
+/* Subtle 3D Hover Lift for Selected Dashboard KPI Cards */
+.kpi-card-3d {
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.kpi-card-3d:hover {
+  transform: perspective(900px) translateY(-2px) rotateX(1.5deg);
+  border-color: #CFCBC0;
+  box-shadow: 0 12px 24px -12px rgba(11, 16, 32, 0.12);
+}
+
+/* One-shot SVG Checkmark Draw-In Animation */
+@keyframes drawCheck {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-check-draw {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 0;
+  animation: drawCheck 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .stage-3d,
+  .kpi-card-3d:hover {
+    transform: none !important;
+  }
+}

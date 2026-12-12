@@ -1,0 +1,8 @@
+{
+  "name": "InvoSight — Intelligent Invoice Verification",
+  "description": "AI-powered invoice and receipt data extraction, deterministic financial validation, and ground-truth accuracy analytics platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
